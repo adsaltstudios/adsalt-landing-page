@@ -93,7 +93,7 @@ Homepage layout is sized in `em`, so it scales with the screen. Motion uses GSAP
 - Text: `#1E1E1E` (rich charcoal)
 
 ### Typography
-- Homepage: Montserrat (stand-in for Trueno, its close relative; files in `src/assets/fonts/`)
+- Homepage, headings and body: Trueno (300, 400, 700, 800 in `src/assets/fonts/`)
 - Headings elsewhere: Inter (clean, modern structure)
 - Body: Inter/Open Sans (highly readable)
 - CTA Buttons: Inter Bold (clear and accessible)

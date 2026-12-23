@@ -5,8 +5,10 @@
  * screen, so the whole layout scales like a poster instead of reflowing.
  * Colors and fonts live in the tokens below: change them here, nowhere else.
  */
-@font-face { font-family: Montserrat; font-weight: 400; font-display: swap; src: url("@/assets/fonts/montserrat-400.woff2") format("woff2"); }
-@font-face { font-family: Montserrat; font-weight: 700; font-display: swap; src: url("@/assets/fonts/montserrat-700.woff2") format("woff2"); }
+@font-face { font-family: Trueno; font-weight: 300; font-display: swap; src: url("@/assets/fonts/trueno-300.woff2") format("woff2"); }
+@font-face { font-family: Trueno; font-weight: 400; font-display: swap; src: url("@/assets/fonts/trueno-400.woff2") format("woff2"); }
+@font-face { font-family: Trueno; font-weight: 700; font-display: swap; src: url("@/assets/fonts/trueno-700.woff2") format("woff2"); }
+@font-face { font-family: Trueno; font-weight: 800; font-display: swap; src: url("@/assets/fonts/trueno-800.woff2") format("woff2"); }
 
 :root {
   --page: #f7fafc;
@@ -23,8 +25,8 @@
   --footer-mark: #d7eafb;
   --scribble-text: #ffffff;
 
-  --font-display: Montserrat, "Helvetica Neue", Arial, sans-serif;
-  --font-text: Montserrat, "Helvetica Neue", Arial, sans-serif;
+  --font-display: Trueno, "Helvetica Neue", Arial, sans-serif;
+  --font-text: Trueno, "Helvetica Neue", Arial, sans-serif;
 }
 
 .studio {
