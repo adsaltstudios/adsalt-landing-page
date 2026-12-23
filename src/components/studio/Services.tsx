@@ -6,13 +6,11 @@ import { SectionHeader } from "./ui";
 
 // Where each row meets the line, as a share of the drawing (wide, then phone).
 const STOPS = [
-  { x: 76.6, y: 7.6, mx: 63, my: 7 },
-  { x: 30.4, y: 21.8, mx: 36, my: 21 },
-  { x: 53, y: 35.9, mx: 64, my: 35.5 },
-  { x: 90.4, y: 50, mx: 38, my: 50 },
-  { x: 40.2, y: 64.1, mx: 62, my: 64 },
-  { x: 73.5, y: 78.2, mx: 38, my: 78 },
-  { x: 26.6, y: 92.2, mx: 60, my: 91.5 },
+  { x: 76.9, y: 8, mx: 62.7, my: 8 },
+  { x: 30.4, y: 22, mx: 46.7, my: 28 },
+  { x: 53, y: 36, mx: 37.8, my: 50 },
+  { x: 40.1, y: 64, mx: 50.4, my: 71 },
+  { x: 26.7, y: 92, mx: 59.7, my: 92 },
 ];
 
 const WIDE =

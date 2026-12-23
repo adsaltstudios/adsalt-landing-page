@@ -23,7 +23,7 @@ export interface Project {
   brush: string;
 }
 
-export type ServiceIconName = "search" | "answers" | "insight" | "followup" | "workshop" | "training" | "agents";
+export type ServiceIconName = "marketing" | "brand" | "launch" | "training" | "agents";
 
 export interface Service {
   before: string;

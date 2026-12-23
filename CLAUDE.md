@@ -4,7 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is Adsalt Studios' landing page - a React/TypeScript application built with Vite, shadcn/ui, and Tailwind CSS. The site targets small business owners, demonstrating how AI tools can help them save time, reduce costs, and grow their businesses.
+This is the website of Adsalt Studios, a marketing studio for solo entrepreneurs. It is a React/TypeScript application built with Vite, shadcn/ui, and Tailwind CSS. 
+
+- **Audience:** solo entrepreneurs
+- **Services:** marketing, brand identity, go-to-market launches, AI training, AI workflows
+- **What sets it apart:** the founder is an AI product builder with experience at Google, Amazon, Deloitte, Chase and Capital One
+- **Voice:** the site speaks as "I" (Adam), not "we"
 
 ## Development Commands
 
@@ -54,9 +59,9 @@ src/
 
 ### Key Sections Architecture
 The homepage (`src/pages/Index.tsx`) stacks these from `src/components/studio/`:
-- Loader (shaker logo intro), Header, Hero (walking shaker parade)
+- Loader (a ribbon handwrites the "s", then the logo pops in), Header, Hero (walking shaker parade)
 - Manifesto (pinned, fills in as you scroll), Showcase (moving picture strip)
-- Projects (the six offers), Services (line that draws itself on scroll)
+- Services (line that draws itself on scroll), Projects (six ready-made AI offers)
 - Testimonials (card stack), Faq (text-message style), Footer
 - ContactPanel (full-screen, opened by every "Let's talk" button)
 
@@ -88,7 +93,7 @@ Homepage layout is sized in `em`, so it scales with the screen. Motion uses GSAP
 - Text: `#1E1E1E` (rich charcoal)
 
 ### Typography
-- Homepage headings: Afacad Bold
+- Homepage: Montserrat (stand-in for Trueno, its close relative; files in `src/assets/fonts/`)
 - Headings elsewhere: Inter (clean, modern structure)
 - Body: Inter/Open Sans (highly readable)
 - CTA Buttons: Inter Bold (clear and accessible)
@@ -124,7 +129,7 @@ Balance emotion and clarity:
 - Microinteractions should feel alive
 - Animations should be soft and intentional
 - Use whitespace to create calm
-- Design for local business owners discovering AI
+- Design for solo entrepreneurs
 
 ### Code Style
 - Follow existing TypeScript and React patterns

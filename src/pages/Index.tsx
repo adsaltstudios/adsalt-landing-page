@@ -39,8 +39,8 @@ const Index = () => {
           <Hero ready={!loading} />
           <Manifesto />
           <Showcase />
-          <Projects />
           <Services />
+          <Projects />
           <Testimonials />
           <Faq />
         </main>

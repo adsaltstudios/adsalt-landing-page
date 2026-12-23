@@ -70,7 +70,7 @@ export const Footer = ({ onContact }: { onContact: () => void }) => {
           <h2 className="footer-title">{footer.title}</h2>
           <PillButton onClick={onContact}>{site.cta}</PillButton>
           <div className="footer-block">
-            <p className="footer-label">Email us</p>
+            <p className="footer-label">Email me</p>
             <HopLink href={`mailto:${site.email}`}>{site.email}</HopLink>
           </div>
         </div>

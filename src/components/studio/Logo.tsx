@@ -18,12 +18,8 @@ const LETTERS = [
 
 const Shaker = () => (
   <>
-    <g className="mark-shaker">
-      <path className="mark-cap" d={CAP} />
-      <path className="mark-lid" d={LID} />
-    </g>
-    {GRAINS.map((d) => (
-      <path key={d} className="mark-grain" d={d} />
+    {[CAP, LID, ...GRAINS].map((d) => (
+      <path key={d} d={d} />
     ))}
   </>
 );
@@ -31,7 +27,7 @@ const Shaker = () => (
 const Name = () => (
   <>
     {LETTERS.map((d) => (
-      <path key={d} className="mark-letter" d={d} fillRule="evenodd" />
+      <path key={d} d={d} fillRule="evenodd" />
     ))}
   </>
 );
@@ -44,8 +40,37 @@ export const Wordmark = () => (
   </svg>
 );
 
-/** Same drawing; the loader animates its parts by class name. */
-export const LoaderMark = Wordmark;
+/*
+ * The intro ribbon: swoops in from the left, writes the "s", then loops off to the right.
+ * S_LINE runs down the middle of the "s"; the other two join onto its ends.
+ */
+const S_INDEX = 2;
+const S_START = "524.5 92";
+const S_LINE = "C523.6 89.0 523.1 86.8 521.9 83.1C520.7 79.4 520.1 72.7 517.1 69.8C514.1 66.9 508.2 66.5 503.7 65.6C499.2 64.7 494.8 64.3 490.3 64.4C485.8 64.5 481.2 64.4 476.9 66.2C472.6 68.0 467.1 71.5 464.7 75.2C462.2 78.9 461.5 84.1 462.2 88.6C462.9 93.0 465.5 98.6 468.8 101.9C472.1 105.2 477.7 106.5 482.2 108.3C486.7 110.1 491.1 110.9 495.6 112.5C500.1 114.1 505.1 115.0 509.0 117.9C512.9 120.8 517.4 125.5 519.0 129.7C520.6 133.9 520.2 138.8 518.8 143.1C517.4 147.4 514.1 152.8 510.5 155.5C506.9 158.2 501.6 158.5 497.1 159.2C492.6 159.8 488.2 159.8 483.7 159.4C479.2 159.1 474.8 158.4 470.3 157.1C465.8 155.8 459.8 154.4 456.9 151.3C454.0 148.2 454.0 142.2 452.9 138.3C451.8 134.4 451.3 131.4 450.5 128.0";
+export const RIBBON_IN = `M-330 214C-235 120-140 96-40 150S130 292 265 268 430 212 520 226 585 190 556 148C543 128 532 112 ${S_START}`;
+const RIBBON_OUT = "C446 104 420 78 424 36S480-50 560-30 640 90 730 104 890 20 960 62 1070 130 1180 96";
+
+/** The full logo, set up in pieces for the loader to animate. */
+export const LoaderMark = () => (
+  <svg viewBox="0 0 811 262" fill="currentColor" overflow="visible" aria-hidden="true">
+    <mask id="s-reveal" maskUnits="userSpaceOnUse" x="420" y="20" width="140" height="170">
+      <path className="ribbon-s" d={`M${S_START}${S_LINE}`} fill="none" stroke="#fff" strokeWidth="33" />
+    </mask>
+    {LETTERS.map((d, i) =>
+      i === S_INDEX ? (
+        <path key={d} d={d} mask="url(#s-reveal)" />
+      ) : (
+        <path key={d} className="mark-pop" d={d} fillRule="evenodd" stroke="currentColor" strokeLinejoin="round" />
+      ),
+    )}
+    <path className="mark-pop" d={CAP} stroke="currentColor" strokeLinejoin="round" />
+    <path className="mark-pop" d={LID} stroke="currentColor" strokeLinejoin="round" />
+    {GRAINS.map((d) => (
+      <path key={d} className="mark-grain" d={d} />
+    ))}
+    <path className="ribbon" d={RIBBON_IN + S_LINE + RIBBON_OUT} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
 
 /** Shaker only, for the round reply badge. */
 export const FaqBadge = () => (
