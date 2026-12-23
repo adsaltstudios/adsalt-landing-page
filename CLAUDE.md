@@ -39,10 +39,13 @@ npm run preview
 ```
 src/
 ├── components/
-│   ├── sections/     # Landing page sections (Hero, Products, About, etc.)
+│   ├── studio/       # The live homepage: one file per section, plus logo and artwork
+│   ├── sections/     # Previous homepage sections (no longer used by any route)
 │   └── ui/          # shadcn/ui component library
+├── content/         # site.ts holds every word, price, link and picture on the homepage
+├── styles/          # studio.css: color and font tokens at the top, then all homepage styles
 ├── hooks/           # Custom React hooks (scroll animation, mobile detection)
-├── lib/            # Utility functions
+├── lib/            # Utility functions (motion.ts sets up GSAP and reduced-motion checks)
 ├── pages/          # Route components (Index, NotFound)
 ├── main.tsx        # Application entry point
 ├── App.tsx         # Main app with providers
@@ -50,15 +53,16 @@ src/
 ```
 
 ### Key Sections Architecture
-The landing page follows a modular section-based architecture:
-- Header (navigation with smooth scroll)
-- Hero (main value proposition)
-- Problem (business pain points)
-- Products (AI tools and training offerings)
-- About (company values and mission)
-- SocialProof (testimonials)
-- CTA (Calendly integration and email capture)
-- Footer
+The homepage (`src/pages/Index.tsx`) stacks these from `src/components/studio/`:
+- Loader (shaker logo intro), Header, Hero (walking shaker parade)
+- Manifesto (pinned, fills in as you scroll), Showcase (moving picture strip)
+- Projects (the six offers), Services (line that draws itself on scroll)
+- Testimonials (card stack), Faq (text-message style), Footer
+- ContactPanel (full-screen, opened by every "Let's talk" button)
+
+To change copy, edit `src/content/site.ts`. To change colors, edit the tokens at the top of `src/styles/studio.css`. Illustrations are plain SVGs in `public/art/`.
+
+Homepage layout is sized in `em`, so it scales with the screen. Motion uses GSAP and Lenis, and every effect must stay off for `prefers-reduced-motion`.
 
 ### Component Patterns
 - Each section is a self-contained component
@@ -84,7 +88,8 @@ The landing page follows a modular section-based architecture:
 - Text: `#1E1E1E` (rich charcoal)
 
 ### Typography
-- Headings: Inter (clean, modern structure)
+- Homepage headings: Afacad Bold
+- Headings elsewhere: Inter (clean, modern structure)
 - Body: Inter/Open Sans (highly readable)
 - CTA Buttons: Inter Bold (clear and accessible)
 
@@ -104,12 +109,11 @@ The landing page follows a modular section-based architecture:
 
 ### Current Status
 - Landing page is production-ready for static deployment
-- Email form currently logs to console (needs backend integration)
+- Contact goes through Calendly, email and phone; there is no email form on the homepage
 - No testing framework configured
 - Designed for Lovable platform integration
 
 ### Known Limitations
-- Email capture form needs backend integration
 - No analytics integration
 - Missing error boundaries
 - No automated testing setup
@@ -132,7 +136,7 @@ Balance emotion and clarity:
 ## Integration Points
 
 ### External Services
-- **Calendly** - Booking integration in CTA section
+- **Calendly** - Booking links on every offer, the contact panel and the footer
 - **Lovable Platform** - Development and deployment platform
 
 ### Future Enhancements
