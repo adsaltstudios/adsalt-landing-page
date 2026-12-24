@@ -1,36 +1,50 @@
-import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import Header from "@/components/sections/Header";
-import Hero from "@/components/sections/Hero";
-import Problem from "@/components/sections/Problem";
-import Products from "@/components/sections/Products";
-import About from "@/components/sections/About";
-import SocialProof from "@/components/sections/SocialProof";
-import CTA from "@/components/sections/CTA";
-import Footer from "@/components/sections/Footer";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { About } from "@/components/studio/About";
+import { ContactPanel } from "@/components/studio/ContactPanel";
+import { Faq } from "@/components/studio/Faq";
+import { Footer } from "@/components/studio/Footer";
+import { Header } from "@/components/studio/Header";
+import { Hero } from "@/components/studio/Hero";
+import { Loader } from "@/components/studio/Loader";
+import { Services } from "@/components/studio/Services";
+import { Testimonials } from "@/components/studio/Testimonials";
+import { Work } from "@/components/studio/Work";
+import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
+import { prefersReducedMotion } from "@/lib/motion";
+import "@/styles/studio.css";
 
 const Index = () => {
-  const { isHeaderVisible, scrollProgress } = useScrollAnimation();
+  const [loading, setLoading] = useState(() => !prefersReducedMotion());
+  const [contactOpen, setContactOpen] = useState(false);
+  const openedFrom = useRef<HTMLElement | null>(null);
+  const openContact = useCallback(() => {
+    openedFrom.current = document.activeElement as HTMLElement | null;
+    setContactOpen(true);
+  }, []);
+  const closeContact = useCallback(() => setContactOpen(false), []);
+  // Closing the panel puts keyboard focus back on the button that opened it.
+  useEffect(() => {
+    if (!contactOpen) openedFrom.current?.focus({ preventScroll: true });
+  }, [contactOpen]);
+  useSmoothScroll(loading || contactOpen);
 
   return (
-    <div className="min-h-screen">
-      <Header isVisible={isHeaderVisible} />
-      <Hero scrollProgress={scrollProgress} />
-      <div id="problem">
-        <Problem />
+    <div className="studio">
+      {loading && <Loader onDone={() => setLoading(false)} />}
+      {/* While the contact panel is open, everything behind it is out of reach. */}
+      <div {...(contactOpen ? { inert: "" } : {})}>
+        <Header onContact={openContact} />
+        <main>
+          <Hero ready={!loading} onContact={openContact} />
+          <About />
+          <Services />
+          <Work />
+          <Testimonials />
+          <Faq />
+        </main>
+        <Footer onContact={openContact} />
       </div>
-      <div id="products">
-        <Products />
-      </div>
-      <div id="about">
-        <About />
-      </div>
-      <div id="proof">
-        <SocialProof />
-      </div>
-      <div id="cta">
-        <CTA />
-      </div>
-      <Footer />
+      <ContactPanel open={contactOpen} onClose={closeContact} />
     </div>
   );
 };

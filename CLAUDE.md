@@ -4,7 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is Adsalt Studios' landing page - a React/TypeScript application built with Vite, shadcn/ui, and Tailwind CSS. The site targets small business owners, demonstrating how AI tools can help them save time, reduce costs, and grow their businesses.
+This is the website of Adsalt Studios, a marketing studio for solo entrepreneurs. It is a React/TypeScript application built with Vite, shadcn/ui, and Tailwind CSS. 
+
+- **Audience:** solo entrepreneurs
+- **Services:** marketing, brand identity, go-to-market launches, AI training, AI workflows
+- **What sets it apart:** the founder is an AI product builder with experience at Google, Amazon, Deloitte, Chase and Capital One
+- **Voice:** the site speaks as "I" (Adam), not "we"
 
 ## Development Commands
 
@@ -39,10 +44,13 @@ npm run preview
 ```
 src/
 ├── components/
-│   ├── sections/     # Landing page sections (Hero, Products, About, etc.)
+│   ├── studio/       # The live homepage: one file per section, plus the logo
+│   ├── sections/     # Previous homepage sections (no longer used by any route)
 │   └── ui/          # shadcn/ui component library
-├── hooks/           # Custom React hooks (scroll animation, mobile detection)
-├── lib/            # Utility functions
+├── content/         # site.ts holds the words and links, work.ts the projects
+├── styles/          # studio.css: color and font tokens at the top, then all homepage styles
+├── hooks/           # Custom React hooks (entrances, smooth scroll, mobile detection)
+├── lib/            # Utility functions (motion.ts sets up GSAP and reduced-motion checks)
 ├── pages/          # Route components (Index, NotFound)
 ├── main.tsx        # Application entry point
 ├── App.tsx         # Main app with providers
@@ -50,15 +58,19 @@ src/
 ```
 
 ### Key Sections Architecture
-The landing page follows a modular section-based architecture:
-- Header (navigation with smooth scroll)
-- Hero (main value proposition)
-- Problem (business pain points)
-- Products (AI tools and training offerings)
-- About (company values and mission)
-- SocialProof (testimonials)
-- CTA (Calendly integration and email capture)
-- Footer
+The homepage (`src/pages/Index.tsx`) stacks these from `src/components/studio/`:
+- Loader (a ribbon handwrites the "s", then the logo pops in), Header, Hero (headline over one quiet ribbon)
+- About (statement that darkens as you read; shows a portrait when `work.ts` has one), Services (large type, thin lines)
+- Work (real projects), Testimonials (one quote at a time), Faq, Footer
+- ContactPanel (full-screen, opened by every "Let's talk" button)
+
+To change copy, edit `src/content/site.ts`. To change colors, edit the tokens at the top of `src/styles/studio.css`.
+
+**Projects:** `src/content/work.ts` holds them, with marked empty spots until Adam approves each one. This repository is public, so never commit a client's name, picture or results without his yes. Don't invent projects, results or quotes.
+
+**Keep it calm:** Adam found an earlier version "too busy and too childish". No cartoons, stickers, tilted elements or looping motion. One entrance (`src/hooks/use-rise.ts`) for everything.
+
+Homepage layout is sized in `em`, so it scales with the screen. Motion uses GSAP and Lenis, and every effect must stay off for `prefers-reduced-motion`.
 
 ### Component Patterns
 - Each section is a self-contained component
@@ -84,7 +96,8 @@ The landing page follows a modular section-based architecture:
 - Text: `#1E1E1E` (rich charcoal)
 
 ### Typography
-- Headings: Inter (clean, modern structure)
+- Homepage, headings and body: Trueno (300, 400, 700, 800 in `src/assets/fonts/`)
+- Headings elsewhere: Inter (clean, modern structure)
 - Body: Inter/Open Sans (highly readable)
 - CTA Buttons: Inter Bold (clear and accessible)
 
@@ -104,12 +117,11 @@ The landing page follows a modular section-based architecture:
 
 ### Current Status
 - Landing page is production-ready for static deployment
-- Email form currently logs to console (needs backend integration)
+- Contact goes through Calendly, email and phone; there is no email form on the homepage
 - No testing framework configured
 - Designed for Lovable platform integration
 
 ### Known Limitations
-- Email capture form needs backend integration
 - No analytics integration
 - Missing error boundaries
 - No automated testing setup
@@ -120,7 +132,7 @@ Balance emotion and clarity:
 - Microinteractions should feel alive
 - Animations should be soft and intentional
 - Use whitespace to create calm
-- Design for local business owners discovering AI
+- Design for solo entrepreneurs
 
 ### Code Style
 - Follow existing TypeScript and React patterns
@@ -132,7 +144,7 @@ Balance emotion and clarity:
 ## Integration Points
 
 ### External Services
-- **Calendly** - Booking integration in CTA section
+- **Calendly** - Booking links in the contact panel and the footer
 - **Lovable Platform** - Development and deployment platform
 
 ### Future Enhancements
