@@ -1,15 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { About } from "@/components/studio/About";
 import { ContactPanel } from "@/components/studio/ContactPanel";
 import { Faq } from "@/components/studio/Faq";
 import { Footer } from "@/components/studio/Footer";
 import { Header } from "@/components/studio/Header";
 import { Hero } from "@/components/studio/Hero";
 import { Loader } from "@/components/studio/Loader";
-import { Manifesto } from "@/components/studio/Manifesto";
-import { Projects } from "@/components/studio/Projects";
 import { Services } from "@/components/studio/Services";
-import { Showcase } from "@/components/studio/Showcase";
 import { Testimonials } from "@/components/studio/Testimonials";
+import { Work } from "@/components/studio/Work";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { prefersReducedMotion } from "@/lib/motion";
 import "@/styles/studio.css";
@@ -36,11 +35,10 @@ const Index = () => {
       <div {...(contactOpen ? { inert: "" } : {})}>
         <Header onContact={openContact} />
         <main>
-          <Hero ready={!loading} />
-          <Manifesto />
-          <Showcase />
+          <Hero ready={!loading} onContact={openContact} />
+          <About />
           <Services />
-          <Projects />
+          <Work />
           <Testimonials />
           <Faq />
         </main>

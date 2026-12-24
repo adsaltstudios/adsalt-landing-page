@@ -3,56 +3,35 @@ export interface LinkItem {
   href: string;
 }
 
-export interface MediaItem {
-  /** Image, or an .mp4/.webm that will loop silently. */
-  src: string;
-  alt: string;
-}
-
 export interface Project {
   name: string;
+  /** What the job was, in a few words. */
   kind: string;
-  href: string;
-  /** Portrait picture, about 3:4. */
-  image: string;
-  /** Picture that is painted in on hover. */
-  hoverImage: string;
-  /** Small round logo. */
-  badge: string;
-  /** Color of the brush stroke on hover. */
-  brush: string;
-}
-
-export type ServiceIconName = "marketing" | "brand" | "launch" | "training" | "agents";
-
-export interface Service {
-  before: string;
-  after: string;
-  icon: ServiceIconName;
   note: string;
+  /** Wide screenshot or photo. Without one, the spot shows as clearly empty. */
+  image?: string;
+  alt?: string;
+  /** Leave out if there is nowhere to send people. */
+  href?: string;
 }
 
-export interface Testimonial {
-  headline: string;
-  quote: string;
-  name: string;
-  role: string;
-  photo: string;
+export interface Work {
+  projects: Project[];
+  /** Portrait for the About section. The section works without one. */
+  portrait?: { src: string; alt: string };
 }
 
 export interface SiteContent {
   name: string;
   email: string;
   cta: string;
-  headerNote: string;
   nav: LinkItem[];
-  hero: { title: string; stickers: string[]; ribbon: string[] };
-  manifesto: { label: string; text: string; stickers: string[] };
-  showcase: MediaItem[];
-  projects: { label: string; title: string; items: Project[]; end: { text: string; stickers: string[]; cta: string; href: string } };
-  services: { label: string; title: string; items: Service[] };
-  testimonials: { label: string; title: string; items: Testimonial[] };
-  faq: { label: string; title: string; items: { question: string; answer: string }[] };
-  contact: { lines: string[]; aside: string; details: (LinkItem & { text: string })[]; chips: LinkItem[] };
-  footer: { title: string; links: LinkItem[]; external: LinkItem[]; signoff: [string, string]; place: [string, string] };
+  hero: { title: string; lead: string; proofLabel: string; proof: string[] };
+  about: { label: string; text: string };
+  services: { title: string; items: { name: string; note: string }[] };
+  work: { title: string };
+  testimonials: { title: string; items: { quote: string; name: string; role: string }[] };
+  faq: { title: string; items: { question: string; answer: string }[] };
+  contact: { title: string; aside: string; details: (LinkItem & { text: string })[] };
+  footer: { title: string; links: LinkItem[]; external: LinkItem[]; signoff: string };
 }

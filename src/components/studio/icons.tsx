@@ -4,9 +4,10 @@ export const ArrowIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-export const UpArrowIcon = () => (
-  <svg viewBox="0 0 15 18" fill="none" aria-hidden="true">
-    <path d="M7.5 16.5v-15M1.5 7l6-5.5 6 5.5" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
+export const PlusIcon = () => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+    <path d="M2 8h12" />
+    <path className="plus-upright" d="M8 2v12" />
   </svg>
 );
 

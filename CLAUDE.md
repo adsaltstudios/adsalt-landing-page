@@ -44,12 +44,12 @@ npm run preview
 ```
 src/
 ├── components/
-│   ├── studio/       # The live homepage: one file per section, plus logo and artwork
+│   ├── studio/       # The live homepage: one file per section, plus the logo
 │   ├── sections/     # Previous homepage sections (no longer used by any route)
 │   └── ui/          # shadcn/ui component library
-├── content/         # site.ts holds every word, price, link and picture on the homepage
+├── content/         # site.ts holds the words and links, work.ts the projects
 ├── styles/          # studio.css: color and font tokens at the top, then all homepage styles
-├── hooks/           # Custom React hooks (scroll animation, mobile detection)
+├── hooks/           # Custom React hooks (entrances, smooth scroll, mobile detection)
 ├── lib/            # Utility functions (motion.ts sets up GSAP and reduced-motion checks)
 ├── pages/          # Route components (Index, NotFound)
 ├── main.tsx        # Application entry point
@@ -59,13 +59,16 @@ src/
 
 ### Key Sections Architecture
 The homepage (`src/pages/Index.tsx`) stacks these from `src/components/studio/`:
-- Loader (a ribbon handwrites the "s", then the logo pops in), Header, Hero (walking shaker parade)
-- Manifesto (pinned, fills in as you scroll), Showcase (moving picture strip)
-- Services (line that draws itself on scroll), Projects (six ready-made AI offers)
-- Testimonials (card stack), Faq (text-message style), Footer
+- Loader (a ribbon handwrites the "s", then the logo pops in), Header, Hero (headline over one quiet ribbon)
+- About (statement that darkens as you read; shows a portrait when `work.ts` has one), Services (large type, thin lines)
+- Work (real projects), Testimonials (one quote at a time), Faq, Footer
 - ContactPanel (full-screen, opened by every "Let's talk" button)
 
-To change copy, edit `src/content/site.ts`. To change colors, edit the tokens at the top of `src/styles/studio.css`. Illustrations are plain SVGs in `public/art/`.
+To change copy, edit `src/content/site.ts`. To change colors, edit the tokens at the top of `src/styles/studio.css`.
+
+**Projects:** `src/content/work.ts` holds them, with marked empty spots until Adam approves each one. This repository is public, so never commit a client's name, picture or results without his yes. Don't invent projects, results or quotes.
+
+**Keep it calm:** Adam found an earlier version "too busy and too childish". No cartoons, stickers, tilted elements or looping motion. One entrance (`src/hooks/use-rise.ts`) for everything.
 
 Homepage layout is sized in `em`, so it scales with the screen. Motion uses GSAP and Lenis, and every effect must stay off for `prefers-reduced-motion`.
 
@@ -141,7 +144,7 @@ Balance emotion and clarity:
 ## Integration Points
 
 ### External Services
-- **Calendly** - Booking links on every offer, the contact panel and the footer
+- **Calendly** - Booking links in the contact panel and the footer
 - **Lovable Platform** - Development and deployment platform
 
 ### Future Enhancements

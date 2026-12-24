@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { gsap, prefersReducedMotion, tilt, useGSAP } from "@/lib/motion";
+import { gsap, prefersReducedMotion, useGSAP } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-import { ContactArt } from "./ContactArt";
 import { CloseIcon } from "./icons";
 import { Wordmark } from "./Logo";
-import { HopLink, Letters } from "./ui";
+import { TextLink } from "./ui";
 
-/** Full-screen "let's talk" panel. A brush stroke floods the screen, then the words pop in. */
+/** Full-screen "let's talk" panel. A brush stroke floods the screen, then the words settle in. */
 export const ContactPanel = ({ open, onClose }: { open: boolean; onClose: () => void }) => {
   const root = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -30,7 +29,7 @@ export const ContactPanel = ({ open, onClose }: { open: boolean; onClose: () => 
     () => {
       if (!mounted) return;
       const flood = ".contact-flood path";
-      const pieces = ".contact-logo, .contact-close, .contact-main, .contact-chip, .contact-art";
+      const pieces = ".contact-logo, .contact-close, .contact-main";
       if (prefersReducedMotion()) {
         gsap.set(flood, { drawSVG: "100%", strokeWidth: 1600 });
         if (!open) setMounted(false);
@@ -46,19 +45,8 @@ export const ContactPanel = ({ open, onClose }: { open: boolean; onClose: () => 
       gsap.set(pieces, { autoAlpha: 1, y: 0 });
       const tl = gsap.timeline();
       tl.fromTo(flood, { drawSVG: "0%", strokeWidth: 0 }, { drawSVG: "100%", strokeWidth: 1600, duration: 0.9, ease: "power2.inOut" }, 0);
-      const start = 0.45;
-      const pop = { scale: 0.4, autoAlpha: 0, duration: 0.7, ease: "back.out(2.5)" };
-      tl.from(".contact-logo", { ...pop, scale: 0, duration: 0.65 }, start);
-      tl.from(".contact-close", { ...pop, y: 20 }, start + 0.1);
-      gsap.utils.toArray<HTMLElement>(".contact-line .letter").forEach((letter, i) => {
-        const at = start + 0.15 + i * 0.022;
-        tl.fromTo(letter, { autoAlpha: 0, scale: 0.5 }, { autoAlpha: 1, scale: 1.1, rotation: tilt(6), duration: 0.45, ease: "back.out(2)" }, at);
-        tl.to(letter, { scale: 1, rotation: 0, duration: 0.6, ease: "power2.out" }, at + 0.45);
-      });
-      tl.from(".contact-aside", { y: 40, autoAlpha: 0, duration: 0.85, ease: "back.out(1.4)" }, start + 0.3);
-      tl.from(".contact-details > div", { y: 24, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: "back.out(1.5)" }, start + 0.3);
-      tl.from(".contact-chip", { ...pop, y: 20, stagger: 0.12 }, start + 0.45);
-      tl.from(".contact-art", { scale: 0.8, autoAlpha: 0, rotation: tilt(3), transformOrigin: "50% 100%", duration: 0.75, ease: "back.out(1.8)" }, start + 0.4);
+      // Opacity only: a hidden Close button could not take keyboard focus.
+      tl.from(".contact-logo, .contact-close, .contact-lead > *, .contact-details > div", { opacity: 0, y: 24, duration: 0.8, stagger: 0.07, ease: "power3.out" }, 0.5);
     },
     { scope: root, dependencies: [open, mounted] },
   );
@@ -87,35 +75,17 @@ export const ContactPanel = ({ open, onClose }: { open: boolean; onClose: () => 
 
       <div className="contact-main">
         <div className="contact-lead">
-          {contact.lines.map((line) => (
-            <p key={line} className="contact-line">
-              <Letters text={line} />
-            </p>
-          ))}
+          <p className="contact-title">{contact.title}</p>
           <p className="contact-aside">{contact.aside}</p>
         </div>
         <div className="contact-details">
           {contact.details.map((detail) => (
             <div key={detail.label}>
               <p>{detail.label}</p>
-              <HopLink href={detail.href}>{detail.text}</HopLink>
+              <TextLink href={detail.href}>{detail.text}</TextLink>
             </div>
           ))}
         </div>
-      </div>
-
-      {contact.chips.map((chip, i) => (
-        <a
-          key={chip.href}
-          className={cn("contact-chip", i === 0 ? "is-left" : "is-right")}
-          href={chip.href}
-          {...(chip.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-        >
-          <span>{chip.label}</span>
-        </a>
-      ))}
-      <div className="contact-art">
-        <ContactArt />
       </div>
     </div>
   );

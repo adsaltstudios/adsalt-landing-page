@@ -72,13 +72,6 @@ export const LoaderMark = () => (
   </svg>
 );
 
-/** Shaker only, for the round reply badge. */
-export const FaqBadge = () => (
-  <svg viewBox="0 0 130 262" fill="currentColor" aria-hidden="true">
-    <Shaker />
-  </svg>
-);
-
 /** The name on its own, wide enough to fill the footer. */
 export const FooterMark = () => (
   <svg viewBox="177 10 635 161" fill="currentColor" aria-hidden="true">

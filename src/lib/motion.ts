@@ -11,7 +11,4 @@ export const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Small random tilt that makes letters feel hand-placed. */
-export const tilt = (max: number) => gsap.utils.random(-max, max);
-
 export { gsap, ScrollTrigger, SplitText, useGSAP };

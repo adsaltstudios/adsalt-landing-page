@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { Wordmark } from "./Logo";
-import { PillButton, ScribbleButton } from "./ui";
+import { PillButton, TextLink } from "./ui";
 
 export const Header = ({ onContact }: { onContact: () => void }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const root = useRef<HTMLElement>(null);
   const close = () => setMenuOpen(false);
 
-  // Keep the logo readable over the blue testimonial board, and out of the footer's way.
+  // Clear and light over the blue hero, solid over the page, and out of the footer's way.
   useEffect(() => {
     const update = () => {
       const header = root.current;
@@ -19,7 +19,7 @@ export const Header = ({ onContact }: { onContact: () => void }) => {
         return Boolean(box && box.top <= line && box.bottom >= line);
       };
       const height = header.offsetHeight;
-      header.classList.toggle("is-light", covers(".testimonial-board", height * 0.55));
+      header.classList.toggle("is-light", covers(".hero", height));
       header.classList.toggle("is-away", covers(".site-footer", height));
     };
     update();
@@ -35,9 +35,9 @@ export const Header = ({ onContact }: { onContact: () => void }) => {
     <header ref={root} className="site-header">
       <nav className="header-links" aria-label="Main">
         {site.nav.map((item) => (
-          <ScribbleButton key={item.href} href={item.href}>
+          <TextLink key={item.href} href={item.href}>
             {item.label}
-          </ScribbleButton>
+          </TextLink>
         ))}
       </nav>
 
@@ -46,7 +46,6 @@ export const Header = ({ onContact }: { onContact: () => void }) => {
       </a>
 
       <div className="header-side">
-        <p className="header-note">{site.headerNote}</p>
         <PillButton onClick={onContact}>{site.cta}</PillButton>
         <button
           type="button"
@@ -56,7 +55,7 @@ export const Header = ({ onContact }: { onContact: () => void }) => {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           onClick={() => setMenuOpen((open) => !open)}
         >
-          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
             {menuOpen ? <path d="M9 9l18 18M27 9 9 27" /> : <path d="M6 12h24M6 24h24" />}
           </svg>
         </button>
@@ -64,9 +63,9 @@ export const Header = ({ onContact }: { onContact: () => void }) => {
 
       <nav id="mobile-menu" className={cn("mobile-menu", menuOpen && "is-open")} aria-label="Mobile">
         {site.nav.map((item) => (
-          <ScribbleButton key={item.href} href={item.href} onClick={close}>
+          <TextLink key={item.href} href={item.href} onClick={close}>
             {item.label}
-          </ScribbleButton>
+          </TextLink>
         ))}
         <PillButton
           onClick={() => {
